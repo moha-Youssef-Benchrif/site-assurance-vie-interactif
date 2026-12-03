@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Assurance Vie Maroc — Cockpit de décision" width="100%">
+</p>
+
 # Assurance Vie Maroc — Cockpit de décision
 
 Site interactif d'analyse du marché de l'assurance vie individuelle au Maroc (projet EMSI, Finance & Actuariat). Il remplace la présentation en diapositives par un tableau de bord, un simulateur d'épargne et un guide d'utilisation.
