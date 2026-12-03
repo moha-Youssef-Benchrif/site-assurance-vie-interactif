@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assurance Vie Maroc — Cockpit de décision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/print.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">Assurance Vie · Maroc<small>EMSI · Finance &amp; Actuariat</small></div>
+    <nav class="nav" id="nav" data-tour="nav" aria-label="Navigation principale"></nav>
+    <button class="btn ghost js-pdf" type="button" title="Enregistrer tout le rapport en PDF">⬇ Exporter en PDF</button>
+    <div class="sidebar-foot">Touches <kbd>1</kbd>–<kbd>7</kbd> pour naviguer, <kbd>?</kbd> pour l'aide.</div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- ============ 1. TABLEAU DE BORD ============ -->
+    <section class="view" id="view-dashboard" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Vue d'ensemble · 2023</div>
+        <h1 tabindex="-1">L'assurance vie au Maroc en un coup d'œil</h1>
+        <p>Les quatre indicateurs qui résument le marché, puis les écarts à combler face aux benchmarks.</p>
+      </header>
+
+      <div class="stack">
+        <div class="grid g-4" data-tour="kpis">
+          <article class="glass kpi">
+            <span class="kpi-label">Primes Vie 2023</span>
+            <span class="kpi-value"><span data-count="17.4" data-dec="1">17,4</span><small>Md MAD</small></span>
+            <span class="kpi-delta">▲ +6,1 % vs 2022</span>
+            <svg class="spark" data-spark="ca" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </article>
+          <article class="glass kpi">
+            <span class="kpi-label">Pénétration assurance / PIB</span>
+            <span class="kpi-value"><span data-count="3.1" data-dec="1">3,1</span><small>%</small></span>
+            <span class="kpi-delta warn">vs 7–8 % en Europe</span>
+          </article>
+          <article class="glass kpi">
+            <span class="kpi-label">Part de la Vie dans les primes</span>
+            <span class="kpi-value"><span data-count="44">44</span><small>%</small></span>
+            <span class="kpi-delta">Bancassurance dominante</span>
+          </article>
+          <article class="glass kpi">
+            <span class="kpi-label">Ventes en digital direct</span>
+            <span class="kpi-value"><span data-count="5">5</span><small>%</small></span>
+            <span class="kpi-delta warn">vs 73 % en Arabie saoudite</span>
+          </article>
+        </div>
+
+        <div class="grid g-21">
+          <article class="glass">
+            <h3>Chiffre d'affaires Vie et croissance</h3>
+            <p class="card-note" style="margin-top:0">Barres : primes (Md MAD, axe gauche). Courbe : croissance annuelle (%, axe droit).</p>
+            <div class="chart-box"><canvas id="ch-ca" role="img" aria-label="Primes Vie 2019 à 2023 et croissance annuelle"></canvas></div>
+          </article>
+          <article class="glass" data-tour="gauge">
+            <h3>Pénétration vs objectif 2030</h3>
+            <div class="gauge-wrap">
+              <canvas id="ch-gauge" role="img" aria-label="Jauge : 3,1 % de pénétration sur un objectif de 4,5 %"></canvas>
+              <div class="gauge-center"><b>3,1 %</b><span>objectif 4,5 % en 2030</span></div>
+            </div>
+            <p class="card-note">Il reste 1,4 point à gagner, soit +45 % de pénétration.</p>
+          </article>
+        </div>
+
+        <div class="grid g-12">
+          <article class="glass">
+            <h3>Canaux de distribution</h3>
+            <div class="chart-box"><canvas id="ch-canaux" role="img" aria-label="Répartition des canaux de distribution"></canvas></div>
+          </article>
+          <article class="glass" data-tour="heatmap">
+            <h3>Carte thermique des écarts</h3>
+            <p class="card-note" style="margin-top:0">Indice de 0 à 10 par dimension. Rouge : retard, vert : avance.</p>
+            <div class="heatmap" id="heatmap" role="table" aria-label="Indice par dimension et par pays"></div>
+            <div class="hm-legend"><span>0</span><i></i><span>10</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. MARCHÉ ============ -->
+    <section class="view" id="view-marche" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Diagnostic</div>
+        <h1 tabindex="-1">Structure du marché et mix produits</h1>
+        <p>L'épargne en fonds euros domine. Les unités de compte et le Takaful restent marginaux.</p>
+      </header>
+      <div class="stack">
+        <div class="grid g-2">
+          <article class="glass">
+            <h3>Répartition des primes par catégorie</h3>
+            <div class="chart-box"><canvas id="ch-prod" role="img" aria-label="Répartition des primes par catégorie de produit"></canvas></div>
+          </article>
+          <article class="glass">
+            <h3>Anatomie des produits</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Produit</th><th>Mécanisme</th><th>Taux</th></tr></thead>
+              <tbody>
+                <tr><td class="hl">Épargne capitalisation</td><td>Fonds euros garantis</td><td>3,25 %</td></tr>
+                <tr><td class="hl">Vie entière décès</td><td>Protection pure</td><td>—</td></tr>
+                <tr><td class="hl">Mixte (endowment)</td><td>Épargne + décès</td><td>3,0 %</td></tr>
+                <tr><td class="hl">UC / multisupport</td><td>Marchés financiers</td><td>Variable</td></tr>
+                <tr><td class="hl">Takaful</td><td>Mutualité islamique</td><td>0 %</td></tr>
+              </tbody>
+            </table></div>
+          </article>
+        </div>
+        <div class="grid g-3">
+          <article class="glass accent"><h3>Fonds euros</h3><p>Capital garanti, revalorisé chaque année. Taux servi en 2023 : <strong>3,2 – 3,8 %</strong>. Sûr, mais le rendement réel devient négatif quand l'inflation monte.</p></article>
+          <article class="glass accent"><h3>Unités de compte</h3><p>Exposition aux OPCVM, sans garantie en capital. Potentiel de <strong>5 – 9 %</strong> sur 10 ans, encore peu commercialisé.</p></article>
+          <article class="glass accent"><h3>Takaful vie</h3><p>Contrat Wakala ou Mudharaba, supervisé par un conseil de conformité à la Charia. Lancé en 2022 par des filiales de banques participatives.</p></article>
+        </div>
+        <article class="glass">
+          <h3>Freins à la pénétration</h3>
+          <ul class="list">
+            <li><strong>Culturels :</strong> défiance envers les produits abstraits, préférence pour l'immobilier.</li>
+            <li><strong>Fiscaux :</strong> déduction IR plafonnée à 10 % du revenu net, peu incitative.</li>
+            <li><strong>Pouvoir d'achat :</strong> prime moyenne d'environ 3 200 MAD par an.</li>
+            <li><strong>Culture financière :</strong> UC, taux techniques et provisions mal compris.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 3. BENCHMARK ============ -->
+    <section class="view" id="view-benchmark" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Benchmarking</div>
+        <h1 tabindex="-1">Leader, challenger digital et modèle saoudien</h1>
+        <p>Deux acteurs marocains face à face, puis le Maroc comparé à l'Arabie saoudite et à la France.</p>
+      </header>
+      <div class="stack">
+        <div class="grid g-2">
+          <article class="glass">
+            <h4>Leader</h4><h3>Wafa Assurance <span class="tag gold">28 % de part</span></h3>
+            <div class="table-wrap"><table><tbody>
+              <tr><td>Primes Vie</td><td class="hl">4,87 Md MAD</td></tr>
+              <tr><td>Résultat technique Vie</td><td class="pos">+612 M MAD</td></tr>
+              <tr><td>Sinistres / primes</td><td>64,2 %</td></tr>
+              <tr><td>Rendement moyen</td><td class="hl">3,75 %</td></tr>
+              <tr><td>Rétention client</td><td class="pos">89 %</td></tr>
+              <tr><td>NPS</td><td>+31</td></tr>
+            </tbody></table></div>
+            <p style="margin-top:12px"><span class="tag gold">Gamme large</span><span class="tag gold">Bilan solide</span><span class="tag rose">Digital faible</span></p>
+          </article>
+          <article class="glass">
+            <h4 style="color:var(--teal)">Challenger digital</h4><h3>Zurich / MaCher <span class="tag teal">+35 % de croissance</span></h3>
+            <div class="table-wrap"><table><tbody>
+              <tr><td>Primes Vie</td><td class="hl">310 M MAD</td></tr>
+              <tr><td>Coût d'acquisition</td><td class="pos">180 MAD (620 en classique)</td></tr>
+              <tr><td>Délai de souscription</td><td class="pos">7 min sur mobile</td></tr>
+              <tr><td>Conversion digitale</td><td class="hl">12,3 %</td></tr>
+              <tr><td>Part d'UC</td><td class="pos">45 % (8 % chez les leaders)</td></tr>
+              <tr><td>NPS</td><td class="pos">+58</td></tr>
+            </tbody></table></div>
+            <p style="margin-top:12px"><span class="tag teal">UX supérieure</span><span class="tag teal">Coûts bas</span><span class="tag rose">Notoriété faible</span></p>
+          </article>
+        </div>
+        <div class="grid g-2">
+          <article class="glass"><h3>Radar : Wafa vs challenger</h3><div class="chart-box tall"><canvas id="ch-radar" role="img" aria-label="Radar comparant Wafa et le challenger digital"></canvas></div></article>
+          <article class="glass"><h3>Pénétration Vie / PIB</h3><div class="chart-box tall"><canvas id="ch-bench" role="img" aria-label="Pénétration par pays"></canvas></div></article>
+        </div>
+        <div class="grid g-2">
+          <article class="glass">
+            <h3>Arabie saoudite : moteurs Vision 2030</h3>
+            <ul class="list">
+              <li><strong>73 %</strong> des souscriptions sont digitales (données SAMA).</li>
+              <li><strong>Bac à sable réglementaire</strong> InsurTech et Open Banking.</li>
+              <li><strong>Takaful</strong> obligatoire, avec acceptation culturelle maximale.</li>
+              <li><strong>200+ startups</strong> Fintech et InsurTech à Riyad en 2024.</li>
+            </ul>
+          </article>
+          <article class="glass accent">
+            <h3>Leçons transposables au Maroc</h3>
+            <ul class="list">
+              <li><strong>Takaful participatif :</strong> 15 M de clients de banques participatives, marché immédiatement adressable.</li>
+              <li><strong>Sandbox :</strong> Bank Al-Maghrib et l'ACAPS pourraient ouvrir un espace InsurTech.</li>
+              <li><strong>Écosystème mobile :</strong> M-Wallet et Orange Money servent déjà de rail de collecte.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SIMULATEUR ============ -->
+    <section class="view" id="view-simulateur" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Outil d'analyse</div>
+        <h1 tabindex="-1">Simulateur d'épargne ÉpargneFlexMa</h1>
+        <p>Réglez la prime, la durée et la part d'unités de compte. 600 trajectoires aléatoires dessinent l'éventail des capitaux possibles.</p>
+      </header>
+      <div class="grid g-12" style="align-items:start">
+        <form class="glass" id="sim-form" data-tour="sim-controls" onsubmit="return false">
+          <h3>Paramètres</h3>
+          <div class="field"><label for="in-prime">Prime mensuelle <output id="out-prime"></output></label><input id="in-prime" type="range" min="100" max="5000" step="50" value="500"></div>
+          <div class="field"><label for="in-years">Durée <output id="out-years"></output></label><input id="in-years" type="range" min="5" max="30" step="1" value="20"></div>
+          <div class="field"><label for="in-uc">Part en unités de compte <output id="out-uc"></output></label><input id="in-uc" type="range" min="0" max="100" step="5" value="40"></div>
+          <div class="field"><label for="in-vol">Volatilité des UC <output id="out-vol"></output></label><input id="in-vol" type="range" min="5" max="30" step="1" value="12"></div>
+          <p class="card-note">Hypothèses fixes : fonds euros 3,2 %, UC centrale 6 %, frais d'entrée 2,5 %, frais de gestion 0,85 % par an. Outil pédagogique, pas un conseil en investissement.</p>
+        </form>
+        <div class="stack">
+          <div class="grid g-3" id="sim-kpis">
+            <article class="glass kpi"><span class="kpi-label">Capital médian</span><span class="kpi-value" id="k-med">—</span><span class="kpi-delta" id="k-gain"></span></article>
+            <article class="glass kpi"><span class="kpi-label">Cas défavorable (P5)</span><span class="kpi-value" id="k-p5">—</span><span class="kpi-delta warn">5 % des cas font moins</span></article>
+            <article class="glass kpi"><span class="kpi-label">Cas favorable (P95)</span><span class="kpi-value" id="k-p95">—</span><span class="kpi-delta">5 % des cas font plus</span></article>
+          </div>
+          <article class="glass" data-tour="sim-chart">
+            <h3>Éventail du capital constitué</h3>
+            <div class="chart-box tall"><canvas id="ch-sim" role="img" aria-label="Capital constitué : médiane, bande P5-P95 et versements cumulés"></canvas></div>
+          </article>
+          <div class="grid g-3" id="sim-scen"></div>
+          <p class="card-note" id="sim-death"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PRODUIT ============ -->
+    <section class="view" id="view-produit" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Produit cible</div>
+        <h1 tabindex="-1">ÉpargneFlexMa : l'épargne mobile-first</h1>
+        <p>Un contrat pensé pour lever les freins relevés dans le diagnostic.</p>
+      </header>
+      <div class="stack">
+        <div class="grid g-3">
+          <article class="glass accent"><h3>📱 Souscription mobile</h3><p>eKYC biométrique et signature électronique, en moins de 8 minutes.</p></article>
+          <article class="glass accent"><h3>🔄 Primes flexibles</h3><p>Dès 100 MAD par mois, modifiables dans l'app, pause possible 3 mois par an.</p></article>
+          <article class="glass accent"><h3>⚖️ Allocation dynamique</h3><p>Fonds euros ou UC (OPCVM AMMC), avec rééquilibrage selon l'horizon.</p></article>
+          <article class="glass accent"><h3>🚀 Portabilité</h3><p>Transfert sans pénalité après 5 ans, rachat partiel dès la 2e année.</p></article>
+          <article class="glass accent"><h3>🛡️ Décès inclus</h3><p>Capital décès égal à 110 % de l'épargne constituée, sans surcoût.</p></article>
+        </div>
+        <article class="glass">
+          <h3>Flux financier</h3>
+          <div class="flow">
+            <div class="node"><b>👤 Assuré</b><span>100–5 000 MAD / mois</span></div><span class="arrow">→</span>
+            <div class="node"><b>🏛️ Assureur</b><span>Gestion actif-passif</span></div><span class="arrow">→</span>
+            <div class="node"><b>📊 Marchés</b><span>OPCVM, obligataire</span></div><span class="arrow">→</span>
+            <div class="node"><b>💰 Capital</b><span>À terme ou au décès</span></div>
+          </div>
+        </article>
+        <article class="glass">
+          <h3>Segments ciblés</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Segment</th><th>Profil</th><th>Prime cible</th></tr></thead>
+            <tbody>
+              <tr><td class="hl">Jeunes actifs</td><td>25–35 ans, salariés</td><td>150–300 MAD / mois</td></tr>
+              <tr><td class="hl">Classe moyenne</td><td>35–50 ans, famille</td><td>500–1 500 MAD / mois</td></tr>
+              <tr><td class="hl">MRE</td><td>Diaspora, virement</td><td>300–2 000 MAD / mois</td></tr>
+              <tr><td class="hl">TNS / PME</td><td>Indépendants</td><td>1 000–5 000 MAD / mois</td></tr>
+            </tbody>
+          </table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 6. FEUILLE DE ROUTE ============ -->
+    <section class="view" id="view-roadmap" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Recommandations</div>
+        <h1 tabindex="-1">Feuille de route stratégique</h1>
+        <p>Trois horizons, du cadre réglementaire à l'objectif de 4,5 % de pénétration.</p>
+      </header>
+      <div class="stack">
+        <div class="grid g-3">
+          <article class="glass phase" style="--c:var(--gold)"><h4>0–18 mois</h4><ul class="list">
+            <li><strong>Fiscalité :</strong> déduction IR portée à 20 %.</li>
+            <li><strong>Sandbox ACAPS :</strong> e-souscription complète.</li>
+            <li><strong>Takaful :</strong> cadre prudentiel finalisé.</li>
+            <li><strong>Éducation :</strong> programme grand public.</li></ul></article>
+          <article class="glass phase" style="--c:var(--teal)"><h4>18–36 mois</h4><ul class="list">
+            <li><strong>Open Insurance :</strong> API inter-assureurs.</li>
+            <li><strong>UC accessibles :</strong> univers OPCVM élargi.</li>
+            <li><strong>M-Wallet :</strong> collecte automatique des primes.</li>
+            <li><strong>IA actuarielle :</strong> scoring et allocation personnalisée.</li></ul></article>
+          <article class="glass phase" style="--c:var(--green)"><h4>3–7 ans</h4><ul class="list">
+            <li><strong>Pénétration :</strong> 4,5 % du PIB en 2030.</li>
+            <li><strong>Afrique (CIMA) :</strong> export du modèle.</li>
+            <li><strong>Solvabilité II :</strong> piliers II et III, reporting ORSA.</li>
+            <li><strong>Retraite :</strong> lien avec la réforme.</li></ul></article>
+        </div>
+        <article class="glass accent">
+          <h3>Conclusion</h3>
+          <p>Le marché est à un <strong>point d'inflexion</strong> : démographie favorable, infrastructure mobile mature et réforme réglementaire en cours. ÉpargneFlexMa répond aux freins identifiés par des primes flexibles, une allocation fonds euros et UC, et une souscription mobile.</p>
+          <p style="margin-top:12px"><span class="tag gold">50 000 contrats an 1</span><span class="tag teal">&lt; 8 min</span><span class="tag green">NPS +60</span><span class="tag rose">4,5 % en 2030</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 7. GUIDE (fin de parcours) ============ -->
+    <section class="view" id="view-guide" hidden>
+      <header class="page-head">
+        <div class="eyebrow">Aide</div>
+        <h1 tabindex="-1">Guide d'utilisation</h1>
+        <p>Comment lire les visualisations et se servir des outils. Vous pouvez aussi lancer la visite guidée, qui parcourt l'interface élément par élément.</p>
+        <p style="margin-top:16px"><button class="btn" id="btn-tour" type="button">▶ Lancer la visite guidée</button> <button class="btn ghost js-pdf" type="button">⬇ Exporter en PDF</button></p>
+      </header>
+      <div class="stack">
+        <article class="glass">
+          <h3>Le parcours en 4 étapes</h3>
+          <ol class="steps">
+            <li><h4>Repérer</h4><p>Le <strong>tableau de bord</strong> donne les quatre chiffres clés et les écarts avec les autres pays.</p></li>
+            <li><h4>Comprendre</h4><p><strong>Marché</strong> et <strong>Benchmark</strong> expliquent d'où viennent ces écarts.</p></li>
+            <li><h4>Simuler</h4><p>Dans le <strong>simulateur</strong>, bougez les curseurs : le graphique se met à jour immédiatement.</p></li>
+            <li><h4>Décider</h4><p><strong>Produit</strong> et <strong>Feuille de route</strong> résument les choix recommandés.</p></li>
+          </ol>
+        </article>
+
+        <div class="grid g-2">
+          <article class="glass">
+            <h3>Lire les visualisations</h3>
+            <ul class="list">
+              <li><strong>Carte thermique :</strong> une couleur par case, du rouge (retard) au vert (avance). Le chiffre donne l'indice sur 10.</li>
+              <li><strong>Jauge :</strong> la part dorée est la valeur actuelle, le reste est l'écart à l'objectif.</li>
+              <li><strong>Éventail P5–P95 :</strong> 90 % des trajectoires simulées tombent dans la bande. La ligne centrale est la médiane.</li>
+              <li><strong>Double axe :</strong> sur le graphique du CA, les barres se lisent à gauche, la courbe à droite.</li>
+              <li><strong>Survol :</strong> passez la souris (ou touchez) sur un point pour voir sa valeur exacte.</li>
+            </ul>
+          </article>
+          <article class="glass">
+            <h3>Raccourcis clavier</h3>
+            <div class="table-wrap"><table><tbody>
+              <tr><td><kbd>1</kbd> – <kbd>7</kbd></td><td>Aller à une section</td></tr>
+              <tr><td><kbd>T</kbd></td><td>Lancer la visite guidée</td></tr>
+              <tr><td><kbd>?</kbd></td><td>Ouvrir ce guide</td></tr>
+              <tr><td><kbd>Échap</kbd></td><td>Fermer la visite</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Étape précédente / suivante de la visite</td></tr>
+            </tbody></table></div>
+          </article>
+        </div>
+
+        <article class="glass">
+          <h3>Glossaire</h3>
+          <details><summary>Fonds euros</summary><p>Support à capital garanti : l'assureur s'engage sur le capital et reverse chaque année un taux de revalorisation.</p></details>
+          <details><summary>Unités de compte (UC)</summary><p>Support investi en OPCVM. Le capital n'est pas garanti : le risque de perte est porté par l'assuré.</p></details>
+          <details><summary>Provision mathématique</summary><p>Différence entre la valeur actuelle des prestations futures et celle des primes futures. Elle mesure ce que l'assureur doit mettre de côté.</p></details>
+          <details><summary>Taux technique</summary><p>Taux d'actualisation utilisé pour tarifer le contrat. Ici 3 %, plafond fixé par l'ACAPS selon la source.</p></details>
+          <details><summary>P5 et P95</summary><p>Percentiles des résultats simulés. P5 : 5 % des cas donnent moins. P95 : 5 % des cas donnent plus.</p></details>
+          <details><summary>Takaful</summary><p>Assurance mutualiste conforme à la Charia, fondée sur des contributions (Tabarru) plutôt que sur des primes.</p></details>
+          <details><summary>Solvabilité II · IFRS 17</summary><p>Cadre prudentiel européen (fonds propres, gouvernance, reporting) et norme comptable des contrats d'assurance.</p></details>
+        </article>
+
+        <article class="glass">
+          <h3>Limites à connaître</h3>
+          <p>Le simulateur utilise des hypothèses simplifiées (rendements constants en moyenne, volatilité unique, pas d'impôt ni de rachats). Les chiffres de marché viennent de la présentation d'origine et doivent être vérifiés auprès de l'ACAPS avant toute diffusion.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="source-note">Données reprises de la présentation « Diagnostic du marché de l'assurance vie au Maroc » (EMSI, 2024–2025). Non vérifiées de façon indépendante.</p>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/router.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* ==========================================================
+   tokens.css — variables de design (couleurs, type, espacement)
+   Toute valeur visuelle du site vient d'ici.
+   ========================================================== */
+:root {
+  /* Surfaces */
+  --bg: #070f1e;
+  --bg-2: #0c1a33;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.095);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --blur: 18px;
+
+  /* Texte (contrastes mesurés sur --bg : 13:1 / 9:1 / 6:1) */
+  --text: #f3ebd6;
+  --text-2: #b8c4d4;
+  --text-3: #8e9db2;
+
+  /* Accents */
+  --gold: #d4af5a;
+  --gold-2: #ebcb85;
+  --teal: #34d1cf;
+  --rose: #ef7f7f;
+  --green: #58c795;
+  --blue: #6e9bff;
+
+  /* Typographie */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, Consolas, monospace;
+  --fs-h1: clamp(1.9rem, 1.3rem + 2vw, 2.9rem);
+  --fs-h2: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  --fs-h3: 1.0625rem;
+  --fs-h4: 0.75rem;
+  --fs-body: 0.9375rem;
+  --fs-small: 0.8125rem;
+
+  /* Espacement & formes */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --sidebar-w: 248px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease: linear; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
