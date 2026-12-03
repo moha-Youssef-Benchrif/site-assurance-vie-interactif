@@ -20,6 +20,7 @@
     simulateur: AV.sim.init
   });
 
+  AV.theme.init();
   document.querySelectorAll('.js-pdf').forEach(b => b.addEventListener('click', AV.exporter.pdf));
   document.getElementById('btn-tour').addEventListener('click', AV.tour.start);
 
@@ -30,5 +31,6 @@
     if (n >= 1 && n <= routes.length) AV.router.goTo(routes[n - 1].id);
     else if (e.key === '?') AV.router.goTo('guide');
     else if (e.key.toLowerCase() === 't') AV.tour.start();
+    else if (e.key.toLowerCase() === 'l') AV.theme.toggle();
   });
 })();

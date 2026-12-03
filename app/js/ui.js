@@ -7,7 +7,9 @@ AV.ui = (() => {
 
   function countUp(el) {
     const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, f = nf(dec);
-    if (reduce) { el.textContent = f.format(to); return; }
+    // Pas d'animation au rappel (changement de thème) ni si l'utilisateur la réduit
+    if (reduce || el.dataset.done) { el.textContent = f.format(to); return; }
+    el.dataset.done = '1';
     const t0 = performance.now(), dur = 900;
     (function tick(t) {
       const p = Math.min(1, (t - t0) / dur);
@@ -26,7 +28,11 @@ AV.ui = (() => {
   }
 
   // Couleur d'une case : teinte 0 (rouge) → 140 (vert) selon l'indice /10
-  const heatColor = v => `hsl(${Math.round((v / 10) * 140)} 55% 42% / 0.6)`;
+  // Thème clair : cases plus claires et opaques pour garder un texte noir lisible
+  const heatColor = v => {
+    const h = Math.round((v / 10) * 140);
+    return document.documentElement.dataset.theme === 'light' ? `hsl(${h} 62% 60% / 0.85)` : `hsl(${h} 55% 42% / 0.6)`;
+  };
 
   function heatmap(el, { cols, rows }) {
     let h = '<div></div>' + cols.map(c => `<div class="hm-head" role="columnheader">${c}</div>`).join('');

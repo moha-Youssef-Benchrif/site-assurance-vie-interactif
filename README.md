@@ -60,7 +60,7 @@ Projet EMSI (Finance & Actuariat). Il transforme un diagnostic sectoriel de l'as
 - [x] **Visite guidée** : projecteur sur 6 éléments clés de l'interface
 - [x] **Export PDF** : une section par page A4
 - [x] **Accessibilité** : navigation clavier, `aria-label` sur les graphiques, respect de `prefers-reduced-motion`
-- [ ] Mode clair
+- [x] **Mode clair et sombre** : bouton ☀/☾ ou touche `L`, choix mémorisé, sinon préférence du système
 - [ ] Données chargées depuis une source externe vérifiée
 
 ---
@@ -183,6 +183,7 @@ Puis ouvrir <http://localhost:8765>. Ouvrir directement `app/index.html` fonctio
 | --- | --- |
 | `1` à `7` | Aller à une section |
 | `T` | Lancer la visite guidée |
+| `L` | Basculer thème clair / sombre |
 | `?` | Ouvrir le guide |
 | `Échap` | Fermer la visite |
 
@@ -199,7 +200,7 @@ Puis ouvrir <http://localhost:8765>. Ouvrir directement `app/index.html` fonctio
 ├── app/
 │   ├── index.html              # les 7 vues
 │   ├── css/                    # tokens · base · components · print
-│   └── js/                     # data · ui · charts · simulator · router · tour · export · main
+│   └── js/                     # data · ui · charts · simulator · router · theme · tour · export · main
 ├── assets/banner.svg           # bannière du README
 ├── assurance_vie_maroc_presentation.html   # présentation d'origine
 └── LICENSE

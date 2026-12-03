@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<script>
+  /* Thème posé avant le premier rendu : évite un flash du mauvais thème */
+  try {
+    var t = localStorage.getItem('av-theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+</script>
 <title>Assurance Vie Maroc — Cockpit de décision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,6 +22,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 </head>
 <body>
+<button class="theme-toggle" id="btn-theme" type="button" aria-label="Basculer le thème"></button>
 <div class="app">
 
   <aside class="sidebar">
@@ -331,6 +341,7 @@
             <div class="table-wrap"><table><tbody>
               <tr><td><kbd>1</kbd> – <kbd>7</kbd></td><td>Aller à une section</td></tr>
               <tr><td><kbd>T</kbd></td><td>Lancer la visite guidée</td></tr>
+              <tr><td><kbd>L</kbd></td><td>Basculer thème clair / sombre</td></tr>
               <tr><td><kbd>?</kbd></td><td>Ouvrir ce guide</td></tr>
               <tr><td><kbd>Échap</kbd></td><td>Fermer la visite</td></tr>
               <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Étape précédente / suivante de la visite</td></tr>
@@ -365,6 +376,7 @@
 <script src="js/charts.js"></script>
 <script src="js/simulator.js"></script>
 <script src="js/router.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/tour.js"></script>
 <script src="js/export.js"></script>
 <script src="js/main.js"></script>

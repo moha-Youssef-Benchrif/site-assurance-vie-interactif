@@ -14,7 +14,7 @@
   padding: var(--s-5);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(18, 32, 64, 0.92); }
+  .glass { background: var(--surface-solid); }
 }
 .glass.accent { border-color: rgba(212, 175, 90, 0.45); background: rgba(212, 175, 90, 0.07); }
 .glass > h3:first-child, .glass > h4:first-child { margin-top: 0; }
@@ -42,9 +42,9 @@
 .hm-head { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); text-align: center; padding-bottom: 4px; }
 .hm-row-label { align-self: center; font-size: var(--fs-small); color: var(--text); }
 .hm-cell {
-  border-radius: 8px; padding: 10px 4px; text-align: center; color: #fff;
+  border-radius: 8px; padding: 10px 4px; text-align: center; color: var(--hm-text);
   font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line-2);
   transition: transform 0.2s var(--ease);
 }
 .hm-cell:hover { transform: scale(1.06); }
@@ -59,14 +59,14 @@
 .tag.green { color: var(--green); border-color: rgba(88, 199, 149, 0.5); background: rgba(88, 199, 149, 0.1); }
 
 .list { list-style: none; padding: 0; }
-.list li { position: relative; padding: 8px 0 8px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.list li { position: relative; padding: 8px 0 8px 20px; border-bottom: 1px solid var(--line); }
 .list li:last-child { border-bottom: 0; }
 .list li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; top: 11px; }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
 th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); padding: 8px 10px; border-bottom: 1px solid var(--glass-border); }
-td { padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
 td.hl { color: var(--text); font-weight: 600; }
 td.pos { color: var(--green); }
 
@@ -108,7 +108,7 @@ input[type='range'] { width: 100%; accent-color: var(--gold); height: 22px; curs
 @media (max-width: 1100px) { .steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 
-details { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: var(--s-3) 0; }
+details { border-bottom: 1px solid var(--line-2); padding: var(--s-3) 0; }
 summary { cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
 summary::after { content: '+'; color: var(--gold); font-size: 1.2rem; line-height: 1; }
 details[open] summary::after { content: '–'; }
@@ -126,11 +126,23 @@ details p { margin-top: var(--s-2); }
 /* ---- Visite guidée (spotlight) ---- */
 .tour-spot {
   position: fixed; z-index: 1000; border-radius: 14px; pointer-events: none;
-  box-shadow: 0 0 0 9999px rgba(4, 9, 18, 0.74), 0 0 0 2px var(--gold);
+  box-shadow: 0 0 0 9999px var(--overlay), 0 0 0 2px var(--gold);
   transition: all 0.35s var(--ease);
 }
 .tour-pop { position: fixed; z-index: 1001; width: min(360px, calc(100vw - 24px)); }
 .tour-pop h3 { margin-bottom: var(--s-2); }
 .tour-pop .tour-actions { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s-4); gap: var(--s-2); }
 .tour-pop .count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-3); }
-.tour-pop.glass { background: rgba(12, 26, 51, 0.88); }
+.tour-pop.glass { background: var(--surface-solid); }
+
+/* ---- Bascule de thème (toujours visible, y compris sur mobile) ---- */
+.theme-toggle {
+  position: fixed; top: 14px; right: 14px; z-index: 60;
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; font-size: 1.15rem; line-height: 1;
+  color: var(--text); background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
+  transition: transform 0.2s var(--ease);
+}
+.theme-toggle:hover { transform: rotate(18deg) scale(1.06); }

@@ -6,13 +6,13 @@
   html, body { background: var(--bg); }
   body::before { display: none; }
 
-  .sidebar, .next, .tour-spot, .tour-pop, .btn, #sim-form { display: none !important; }
+  .sidebar, .next, .tour-spot, .tour-pop, .btn, .theme-toggle, #sim-form { display: none !important; }
   .app { display: block; }
   .main { padding: 0; max-width: none; }
 
   .view { break-before: page; animation: none; }
   .view:first-of-type { break-before: auto; }
-  .glass { break-inside: avoid; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(18, 32, 64, 0.9); box-shadow: none; }
+  .glass { break-inside: avoid; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-solid); box-shadow: none; }
   .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

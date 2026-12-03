@@ -21,9 +21,9 @@ body::before {
   position: fixed; inset: -20%;
   z-index: -1;
   background:
-    radial-gradient(40% 35% at 15% 20%, rgba(212, 175, 90, 0.22), transparent 70%),
-    radial-gradient(35% 40% at 85% 15%, rgba(52, 209, 207, 0.16), transparent 70%),
-    radial-gradient(45% 45% at 70% 90%, rgba(110, 155, 255, 0.18), transparent 70%),
+    radial-gradient(40% 35% at 15% 20%, var(--halo-gold), transparent 70%),
+    radial-gradient(35% 40% at 85% 15%, var(--halo-teal), transparent 70%),
+    radial-gradient(45% 45% at 70% 90%, var(--halo-blue), transparent 70%),
     linear-gradient(160deg, var(--bg), var(--bg-2));
   animation: drift 28s ease-in-out infinite alternate;
 }
@@ -56,7 +56,7 @@ kbd {
   display: flex; flex-direction: column; gap: var(--s-5);
   padding: var(--s-5) var(--s-4);
   border-right: 1px solid var(--glass-border);
-  background: rgba(7, 15, 30, 0.45);
+  background: var(--sidebar-bg);
   -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
 }
 .brand { font-family: var(--font-display); font-weight: 700; color: var(--gold); letter-spacing: 0.04em; line-height: 1.25; }
@@ -103,7 +103,7 @@ kbd {
     position: fixed; z-index: 50; inset: auto 0 0 0; height: auto; flex-direction: row;
     padding: 6px; border-right: 0; border-top: 1px solid var(--glass-border);
   }
-  .brand, .sidebar-foot, .nav kbd { display: none; }
+  .brand, .sidebar-foot, .nav kbd, .sidebar .btn { display: none; }
   .nav { flex-direction: row; width: 100%; justify-content: space-between; }
   .nav a { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 0.62rem; flex: 1; text-align: center; }
   .nav .nav-ico { font-size: 1.1rem; }

@@ -1,6 +1,6 @@
 /* router.js — navigation par hash, montage paresseux des vues, liens "suivant" */
 AV.router = (() => {
-  let routes = [], mounts = {};
+  let routes = [], mounts = {}, current = null;
   const mounted = new Set();
 
   function init(r, m) {
@@ -29,6 +29,7 @@ AV.router = (() => {
     document.querySelectorAll('#nav a').forEach(a => {
       if (a.dataset.route === r.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    current = r.id;
     document.title = r.label + ' — Assurance Vie Maroc';
     if (!mounted.has(r.id)) { mounted.add(r.id); if (mounts[r.id]) mounts[r.id](); }
     else AV.charts.resizeAll();
@@ -48,5 +49,10 @@ AV.router = (() => {
     });
     AV.charts.resizeAll();
   }
-  return { init, goTo, list, showAll, refresh: go };
+  // Changement de thème : reconstruit la vue visible, les autres le seront à leur prochaine visite
+  function remount() {
+    mounted.clear();
+    if (current) { mounted.add(current); if (mounts[current]) mounts[current](); }
+  }
+  return { init, goTo, list, showAll, refresh: go, remount };
 })();

@@ -85,15 +85,19 @@ AV.sim = (() => {
       ] },
       options: {
         interaction: { mode: 'index', intersect: false }, animation: { duration: 350 },
-        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { callback: v => nf(0).format(v / 1000) + ' k' }, title: { display: true, text: 'MAD' } } },
+        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { grid: { color: AV.ui.css('--grid') }, ticks: { callback: v => nf(0).format(v / 1000) + ' k' }, title: { display: true, text: 'MAD' } } },
         plugins: { tooltip: { callbacks: { label: x => ` ${x.dataset.label} : ${mad(x.parsed.y)}` } } }
       }
     });
   }
 
+  let bound = false;
   function init() {
-    let t;
-    document.getElementById('sim-form').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 60); });
+    if (!bound) { // idempotent : init() est aussi rappelé au changement de thème
+      bound = true;
+      let t;
+      document.getElementById('sim-form').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 60); });
+    }
     render();
   }
 
