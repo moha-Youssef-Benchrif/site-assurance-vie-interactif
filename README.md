@@ -68,7 +68,7 @@ Projet EMSI (Finance & Actuariat). Il transforme un diagnostic sectoriel de l'as
 ## Processus de conception
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["1. Recherche<br/>analyse de la présentation source"] --> B["2. Wireframing<br/>7 vues, une idée par vue"]
     B --> C["3. Architecture de l'information<br/>du constat à la décision"]
     C --> D["4. Prototypage<br/>thème sombre, verre dépoli"]
