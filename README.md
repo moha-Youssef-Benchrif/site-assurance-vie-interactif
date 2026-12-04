@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://yussefnegotiumx-stack.github.io/site-assurance-vie-interactif/"><img alt="Démo en ligne" src="https://img.shields.io/badge/d%C3%A9mo-en%20ligne-1A1A1A?style=flat-square"></a>
-  <a href="https://github.com/yussefnegotiumx-stack/site-assurance-vie-interactif/actions/workflows/pages/pages-build-deployment"><img alt="Déploiement GitHub Pages" src="https://github.com/yussefnegotiumx-stack/site-assurance-vie-interactif/actions/workflows/pages/pages-build-deployment/badge.svg"></a>
+  <a href="https://moha-youssef-benchrif.github.io/site-assurance-vie-interactif/"><img alt="Démo en ligne" src="https://img.shields.io/badge/d%C3%A9mo-en%20ligne-1A1A1A?style=flat-square"></a>
+  <a href="https://github.com/moha-Youssef-Benchrif/site-assurance-vie-interactif/actions/workflows/pages/pages-build-deployment"><img alt="Déploiement GitHub Pages" src="https://github.com/moha-Youssef-Benchrif/site-assurance-vie-interactif/actions/workflows/pages/pages-build-deployment/badge.svg"></a>
   <img alt="Version 1.0" src="https://img.shields.io/badge/version-1.0-666666?style=flat-square">
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-1A1A1A?style=flat-square"></a>
   <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20Chart.js-666666?style=flat-square">
@@ -16,7 +16,7 @@
 
 Projet EMSI (Finance & Actuariat). Il transforme un diagnostic sectoriel de l'assurance vie individuelle en application web : indicateurs clés, benchmark, simulation Monte-Carlo du capital constitué et visite guidée.
 
-**[Voir la démo en ligne](https://yussefnegotiumx-stack.github.io/site-assurance-vie-interactif/)**
+**[Voir la démo en ligne](https://moha-youssef-benchrif.github.io/site-assurance-vie-interactif/)**
 
 ---
 
@@ -168,7 +168,7 @@ flowchart TD
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/yussefnegotiumx-stack/site-assurance-vie-interactif.git
+git clone https://github.com/moha-Youssef-Benchrif/site-assurance-vie-interactif.git
 cd site-assurance-vie-interactif
 
 # 2. Servir le dossier app/
